@@ -1,6 +1,6 @@
 # 0009. Minimum Symfony patch releases follow security advisories
 
-- Status: proposed
+- Status: accepted
 - Date: 2027-01-01
 
 ## Context
