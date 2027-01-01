@@ -17,7 +17,8 @@ public API (ARCHITECTURE §4), and the CHANGELOG says how. Releases are cut from
    a one-line summary and links to the ADRs of new decisions. Update the link references at the bottom: `[Unreleased]`
    compares `vX.Y.Z...HEAD`, `[X.Y.Z]` points to the release tag.
 5. **Version constraints**: the core constraint in `composer.json` is `^1.0`, raised only for a core feature the bundle uses (ADR-0002), and
-   Symfony stays `^7.4 || ^8.1` (ADR-0005) unless an ADR says otherwise.
+   Symfony stays on the minors `^7.4 || ^8.1` (ADR-0005) unless an ADR says otherwise. Run `composer update` and
+   `composer audit`; raise the patch minimum of a direct Symfony dependency that has an advisory (ADR-0009).
 6. **Roadmap**: mark the milestone as done in [ROADMAP](ROADMAP.md) and close the GitHub milestone.
 7. **Commit and merge** these changes (`docs: release X.Y.Z`) through a pull request.
 8. **Tag and publish** (maintainer only): tag the merge commit on `main` with `vX.Y.Z`, push the tag, create the GitHub
