@@ -4,6 +4,22 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+## [0.1.3] - 2027-01-01
+
+Security update: the Symfony components the bundle requires directly can no longer be installed in a version with a
+known security advisory. The behaviour, the configuration and the public API are unchanged.
+
+### Security
+- `symfony/config`, `symfony/http-client` and `symfony/http-kernel` are required as `^7.4.27 || ~8.1.15 || ^8.2.2` (was
+  `^7.4 || ^8.1`), the first releases that fix the advisories published up to this date
+  ([ADR-0009](docs/adr/0009-minimum-symfony-patch-releases.md)). Requests to the providers, with their API keys, go
+  through `symfony/http-client`. Run `composer update "symfony/*"`, then `composer audit` for the other packages of the
+  application: a library cannot exclude vulnerable versions of indirect dependencies such as `symfony/http-foundation`.
+
+### Changed
+- The development dependencies `symfony/error-handler`, `symfony/framework-bundle` and `symfony/yaml` have the same
+  minimum versions.
+
 ## [0.1.2] - 2026-11-14
 
 Supply-chain hardening of the repository; the code, the configuration and the public API are unchanged.
@@ -51,7 +67,8 @@ Monolog channel, the console commands `html-translator:translate` and `html-tran
 - Configuration tree for every key of `docs/config-reference.yaml`, validated at compile time: keys and required keys per driver, enums, ranges, `default_provider` and `default_profile` references. The `symfony_ai` driver is reserved for 0.3. A `default` profile always exists.
 - Architecture, ADRs 0001–0008 and the configuration specification (`docs/config-reference.yaml`).
 
-[Unreleased]: https://github.com/mtubis/html-translator-bundle/compare/v0.1.2...HEAD
+[Unreleased]: https://github.com/mtubis/html-translator-bundle/compare/v0.1.3...HEAD
+[0.1.3]: https://github.com/mtubis/html-translator-bundle/releases/tag/v0.1.3
 [0.1.2]: https://github.com/mtubis/html-translator-bundle/releases/tag/v0.1.2
 [0.1.1]: https://github.com/mtubis/html-translator-bundle/releases/tag/v0.1.1
 [0.1.0]: https://github.com/mtubis/html-translator-bundle/releases/tag/v0.1.0
