@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace HtmlTranslator\Bundle\DependencyInjection;
 
 use HtmlTranslator\Bundle\Drivers;
+use HtmlTranslator\Bundle\Options\TranslationOptionsFactory;
+use HtmlTranslator\HtmlTranslator;
 use HtmlTranslator\Profile\Formality;
 use HtmlTranslator\Profile\TermPolicy;
 use HtmlTranslator\Provider\Llm\Bridge\Anthropic\AnthropicEffort;
@@ -49,7 +51,7 @@ final class ConfigurationTree
             ->end()
             ->children()
                 ->scalarNode('default_provider')
-                    ->info('The provider entry used where none is named: the service HtmlTranslator\HtmlTranslator.' . self::LITERAL_ONLY)
+                    ->info('The provider entry used where none is named: the service ' . HtmlTranslator::class . '.' . self::LITERAL_ONLY)
                     ->defaultValue('openai')
                     ->cannotBeEmpty()
                 ->end()
@@ -269,7 +271,7 @@ final class ConfigurationTree
     {
         $node = new ArrayNodeDefinition('options');
         $node
-            ->info('Defaults of TranslationOptions built by HtmlTranslator\Bundle\Options\TranslationOptionsFactory.')
+            ->info('Defaults of TranslationOptions built by ' . TranslationOptionsFactory::class . '.')
             ->addDefaultsIfNotSet()
             ->children()
                 ->scalarNode('source')
